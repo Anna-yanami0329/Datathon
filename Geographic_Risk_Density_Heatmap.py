@@ -2,16 +2,18 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+# Load dataset
 df = pd.read_csv("dynamic_supply_chain_logistics_dataset.csv")
 
-# 确认分类值
+# Check unique values in the risk classification column
 print(df["risk_classification"].unique())
 
-# 筛选高风险数据（注意这里改成 High Risk）
+# Filter high-risk data (note: make sure the label matches exactly "High Risk")
 high_risk = df[df["risk_classification"] == "High Risk"].dropna(
-    subset=["vehicle_gps_longitude","vehicle_gps_latitude"]
+    subset=["vehicle_gps_longitude", "vehicle_gps_latitude"]
 )
 
+# Plot geographic density heatmap for high-risk points
 plt.figure(figsize=(8,6))
 sns.kdeplot(
     x=high_risk["vehicle_gps_longitude"],
@@ -26,4 +28,5 @@ plt.xlabel("Longitude")
 plt.ylabel("Latitude")
 plt.tight_layout()
 plt.show()
+
 

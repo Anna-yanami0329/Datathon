@@ -2,10 +2,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# 读取数据
+# Load dataset
 df = pd.read_csv("dynamic_supply_chain_logistics_dataset.csv")
 
-# 按照阈值重新生成风险分类
+# Reclassify risk levels based on threshold values
 def classify_risk(p):
     if p < 0.10:
         return "Low"
@@ -16,7 +16,7 @@ def classify_risk(p):
 
 df["risk_classification"] = df["delay_probability"].apply(classify_risk)
 
-# 绘制数量分布
+# Plot count distribution of risk classifications
 plt.figure(figsize=(6,4))
 sns.countplot(
     x="risk_classification",
@@ -31,5 +31,4 @@ plt.xlabel("Risk Classification")
 plt.ylabel("Count")
 plt.tight_layout()
 plt.show()
-
 

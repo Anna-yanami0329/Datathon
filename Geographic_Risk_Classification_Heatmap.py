@@ -2,10 +2,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# 读取数据
+# Load dataset
 df = pd.read_csv("dynamic_supply_chain_logistics_dataset.csv")
 
-# 绘制分类点图
+# Plot scatter map by risk classification
 plt.figure(figsize=(8,6))
 sns.scatterplot(
     x="vehicle_gps_longitude",
